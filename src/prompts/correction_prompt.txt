@@ -1,0 +1,18 @@
+[PROMPT PROVVISORIO: da riscrivere]
+
+Richiesta dell'utente:
+{request}
+
+Proprietà formali che il modello DEVE soddisfare:
+{properties}
+
+Formato del modello:
+{format_instructions}
+
+Il tuo modello precedente:
+{previous_model}
+
+Il verificatore ha riportato questo problema:
+{feedback}
+
+Correggi il modello in modo che soddisfi tutte le proprietà. Rispondi solo con il modello completo corretto, in un unico blocco di codice.
