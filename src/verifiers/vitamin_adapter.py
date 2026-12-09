@@ -22,7 +22,7 @@ class VitaminVerifier(BaseVerifier):
             initial_state_info = str(result.get("initial_state", ""))
             states_info = str(result.get("res", ""))
 
-            # In VITAMIN initial_state riporta es. "Initial state s0: True" / "...: False"
+            # In VITAMIN initial_state riporta es. "Initial state s0: True/False"
             is_valid = initial_state_info.rstrip().endswith("True")
 
             if is_valid:
