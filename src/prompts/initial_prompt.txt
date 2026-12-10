@@ -1,14 +1,7 @@
-[PROMPT PROVVISORIO: da riscrivere]
+Genera l'artefatto richiesto per il sistema descritto, seguendo le regole di formato e sintassi indicate.
 
-Sei un esperto di modellazione formale. Rispondi SOLO con il modello richiesto, senza spiegazioni, in un unico blocco di codice.
+Richiesta:
+{user_request}
 
-Richiesta dell'utente:
-{request}
-
-Proprietà formali che il modello DEVE soddisfare:
+Requisiti o proprietà da soddisfare:
 {properties}
-
-Formato del modello:
-{format_instructions}
-
-Genera il modello astratto.

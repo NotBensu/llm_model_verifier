@@ -1,0 +1,35 @@
+--- ESEMPIO 1: Sistema a 1 agente e 3 stati (semaforo semplice) ---
+Transition
+0 I 0
+0 0 G
+R 0 0
+Name_State
+s0 s1 s2
+Initial_State
+s0
+Atomic_propositions
+rosso verde
+Labelling
+1 0
+0 1
+1 0
+Number_of_agents
+1
+
+--- ESEMPIO 2: Sistema a 2 agenti e 3 stati (richiesta e concessione risorsa) ---
+Transition
+II,IR,RI RR 0
+0 0 II,IR,RI,RR
+II,IR,RI,RR 0 0
+Name_State
+s0 s1 s2
+Initial_State
+s0
+Atomic_propositions
+richiesta concessa
+Labelling
+0 0
+1 0
+0 1
+Number_of_agents
+2

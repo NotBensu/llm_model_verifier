@@ -1,20 +1,23 @@
 import ollama
 
 class OllamaClient:
-    def __init__(self, model: str, host: str = "http://localhost:11434") -> None:
+    def __init__(self, model: str, host: str = "http://localhost:11434", temperature: float = 0.3) -> None:
         self.model = model
+        self.temperature = temperature
         self.client = ollama.Client(host=host)
     
-    # System_prompt è il prompt di contesto initial/correction_prompt,
-    # deve essere integrato con le proptietà da rispettare nel caso ci fosserò 
-    # Prompt è il prompt dell'utente
+    # System_prompt è il prompt di contesto,
+    # mentre initial/correction_prompt, rappresentano il prompt di richiesta
+    # deve essere integrato con la richiesta dell'utente e le proptietà da rispettare
     
-    def generate(self, system_prompt: str, prompt: str) -> str:
+    def generate(self, system_prompt: str, prompt: str, temperature: float | None = None) -> str:
         """Invia system prompt e user prompt al modello Ollama e restituisce il testo."""
         if not system_prompt or not system_prompt.strip():
             raise ValueError("Il system_prompt è obbligatorio.")
         if not prompt or not prompt.strip():
             raise ValueError("Il prompt utente è obbligatorio.")
+
+        temp = self.temperature if temperature is None else temperature
 
         messages = [
             {"role": "system", "content": system_prompt},
@@ -22,7 +25,7 @@ class OllamaClient:
         ]
 
         try:
-            response = self.client.chat(model=self.model, messages=messages)
+            response = self.client.chat(model=self.model, messages=messages, options={"temperature": temp})
             return response["message"]["content"].strip()
         except Exception as exc:
             raise RuntimeError(
