@@ -7,12 +7,13 @@ from verifiers.base import BaseVerifier
 
 class VitaminVerifier(BaseVerifier):
     def verify(self, model: str, properties: str) -> tuple[bool, str]:
+        """Verify the CGS model against the given properties using VITAMIN."""
         if not properties or not properties.strip():
-            raise ValueError("È obbligatorio fornire almeno una proprietà da verificare.")
+            raise ValueError("At least one property to verify is required.")
         if not model or not model.strip():
-            return False, "Il modello generato è vuoto."
+            return False, "The generated model is empty."
 
-        
+        # Write the model to a temporary file because VITAMIN's model_checking expects a file path
         with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as tmp:
             tmp.write(model)
             model_path = Path(tmp.name)
@@ -22,18 +23,18 @@ class VitaminVerifier(BaseVerifier):
             initial_state_info = str(result.get("initial_state", ""))
             states_info = str(result.get("res", ""))
 
-            # In VITAMIN initial_state riporta es. "Initial state s0: True/False"
+            # In VITAMIN, initial_state outputs e.g. "Initial state s0: True/False"
             is_valid = initial_state_info.rstrip().endswith("True")
 
             if is_valid:
-                return True, f"Proprietà soddisfatta nello stato iniziale. {states_info}".strip()
+                return True, f"Property satisfied in the initial state. {states_info}".strip()
 
             return (
                 False,
-                f"Proprietà NON soddisfatta nello stato iniziale ({initial_state_info}). "
-                f"Stati dove vale la formula: {states_info}".strip(),
+                f"Property NOT satisfied in the initial state ({initial_state_info})."
+                f"States where the formula holds: {states_info}".strip(),
             )
         except Exception as exc:
-            return False, f"Errore durante la verifica con VITAMIN: {exc}"
+            return False, f"Error during verification with VITAMIN: {exc}"
         finally:
             model_path.unlink(missing_ok=True)

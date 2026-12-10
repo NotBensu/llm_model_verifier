@@ -4,12 +4,12 @@ from abc import ABC, abstractmethod
 class BaseVerifier(ABC):
     @abstractmethod
     def verify(self, model: str, properties: str) -> tuple[bool, str]:
-        """Verifica il modello rispetto alle proprietà.
+        """Verifies the model against the specified properties.
 
-            Ritorna:
-                (is_valid, feedback): esito e messaggio di feedback per il self-correction loop.
+            Returns:
+                (is_valid, feedback): verification outcome and feedback message for the self-correction loop.
         """
         raise NotImplementedError 
         """ 
-        Verify non implementata
+        Verify not implemented
         """
