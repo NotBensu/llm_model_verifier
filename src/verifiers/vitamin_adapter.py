@@ -2,16 +2,16 @@ from pathlib import Path
 import tempfile
 
 from model_checker.algorithms.explicit.CTL.CTL import model_checking
-from verifiers.base import BaseVerifier
+from src.verifiers.base import BaseVerifier
 
 
 class VitaminVerifier(BaseVerifier):
-    def verify(self, model: str, properties: str) -> tuple[bool, str]:
+    def verify(self, model: str, properties: str) -> dict[str, bool | str]:
         """Verify the CGS model against the given properties using VITAMIN."""
         if not properties or not properties.strip():
             raise ValueError("At least one property to verify is required.")
         if not model or not model.strip():
-            return False, "The generated model is empty."
+            return {"passed": False, "feedback": "The generated model is empty."}
 
         # Write the model to a temporary file because VITAMIN's model_checking expects a file path
         with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as tmp:
@@ -27,14 +27,21 @@ class VitaminVerifier(BaseVerifier):
             is_valid = initial_state_info.rstrip().endswith("True")
 
             if is_valid:
-                return True, f"Property satisfied in the initial state. {states_info}".strip()
-
-            return (
-                False,
-                f"Property NOT satisfied in the initial state ({initial_state_info})."
-                f"States where the formula holds: {states_info}".strip(),
-            )
+                return {
+                    "passed": True,
+                    "feedback": f"Property satisfied in the initial state. {states_info}".strip(),
+                }
+            return {
+                "passed": False,
+                "feedback": (
+                    f"Property NOT satisfied in the initial state ({initial_state_info})."
+                    f"States where the formula holds: {states_info}".strip()
+                ),
+            }
         except Exception as exc:
-            return False, f"Error during verification with VITAMIN: {exc}"
+            return {
+                "passed": False,
+                "feedback": f"Error during verification with VITAMIN: {exc}",
+            }
         finally:
             model_path.unlink(missing_ok=True)

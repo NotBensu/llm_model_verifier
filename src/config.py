@@ -1,0 +1,7 @@
+OLLAMA_HOST = "http://localhost:11434"
+OLLAMA_MODEL = "llama3.2"
+OLLAMA_TIMEOUT = 120.0
+
+DEFAULT_VERIFIER = "vitamin"
+PROMPTS_DIR = "prompts"
+MAX_ITERATIONS = 3
